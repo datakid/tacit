@@ -74,6 +74,12 @@ Web prefixes need the trailing space, so `ytmusic` still finds the app.
 | `system.AssistService` + session + recognition stubs | lets Tacit be picked as the default assistant |
 | `actions.TacitFileProvider` | read-only `content://app.tacit.files/<path>` for opening files |
 
+## Privacy
+- No manifest declares the INTERNET permission, and `RepoRulesTest` fails the build if one does. Web search, links and WhatsApp open in your browser or in the other app.
+- Everything is stored on the device (see below). Android backup is disabled.
+- Clipboard history is opt-in and encrypted with AES-256-GCM, with the key in the Android Keystore. Contacts, files and the call action are opt-in too.
+- The crash log stays on the device. "Share last crash" sends it only when you choose to.
+
 ## Data (all on the device)
 | File | Contents |
 |---|---|
