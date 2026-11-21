@@ -2,15 +2,17 @@ package app.tacit.data
 
 import android.content.Context
 import java.io.File
+import java.time.DateTimeException
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.UUID
 
 data class Snippet(val id: String, val trigger: String, val title: String, val body: String)
 
-class SnippetStore(context: Context) {
+class SnippetStore(private val file: File) {
 
-    private val file = File(context.filesDir, "snippets.csv")
+    constructor(context: Context) : this(File(context.filesDir, "snippets.csv"))
+
     private val lock = Any()
     private var cache: MutableList<Snippet>? = null
 
@@ -40,16 +42,25 @@ class SnippetStore(context: Context) {
 
     fun exportRows(): List<List<String>> = synchronized(lock) { load().map { listOf(it.trigger, it.title, it.body) } }
 
-    fun importRows(rows: List<List<String>>) = synchronized(lock) {
+    fun importRows(rows: List<List<String>>): Int = synchronized(lock) {
         val list = load()
+        var applied = 0
         for (row in rows) {
             if (row.size < 3 || row[2].isEmpty()) continue
             if (row[0] == "trigger" && row[1] == "title") continue
             val existing = list.indexOfFirst { it.trigger.isNotEmpty() && it.trigger == row[0] }
+            if (existing < 0 && list.any { it.trigger == row[0] && it.title == row[1] && it.body == row[2] }) continue
             val snippet = Snippet(if (existing >= 0) list[existing].id else newId(), row[0], row[1], row[2])
-            if (existing >= 0) list[existing] = snippet else list.add(snippet)
+            if (existing >= 0) {
+                if (list[existing] == snippet) continue
+                list[existing] = snippet
+            } else {
+                list.add(snippet)
+            }
+            applied++
         }
-        save(list)
+        if (applied > 0) save(list)
+        applied
     }
 
     private fun load(): MutableList<Snippet> {
@@ -78,10 +89,19 @@ object SnippetExpander {
         placeholder.replace(body) { match ->
             val format = match.groupValues[2]
             when (match.groupValues[1]) {
-                "date" -> now.format(DateTimeFormatter.ofPattern(format.ifEmpty { "yyyy-MM-dd" }))
-                "time" -> now.format(DateTimeFormatter.ofPattern(format.ifEmpty { "HH:mm" }))
-                "datetime" -> now.format(DateTimeFormatter.ofPattern(format.ifEmpty { "yyyy-MM-dd HH:mm" }))
+                "date" -> formatted(now, format, "yyyy-MM-dd") ?: match.value
+                "time" -> formatted(now, format, "HH:mm") ?: match.value
+                "datetime" -> formatted(now, format, "yyyy-MM-dd HH:mm") ?: match.value
                 else -> clipboard.orEmpty()
             }
+        }
+
+    private fun formatted(now: LocalDateTime, format: String, fallback: String): String? =
+        try {
+            now.format(DateTimeFormatter.ofPattern(format.ifEmpty { fallback }))
+        } catch (error: DateTimeException) {
+            null
+        } catch (error: IllegalArgumentException) {
+            null
         }
 }
