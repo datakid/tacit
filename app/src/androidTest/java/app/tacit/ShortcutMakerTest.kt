@@ -26,6 +26,7 @@ import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasData
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasExtra
+import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withHint
@@ -445,10 +446,9 @@ class ShortcutMakerTest {
         val link = add(QuicklinkType.APP, app.payload, app.label)
         val intent = Intent(context, QuicklinksActivity::class.java).putExtra(QuicklinksActivity.EXTRA_EDIT, link.id)
         ActivityScenario.launch<QuicklinksActivity>(intent).use {
-            instrumentation.waitForIdleSync()
-            tapText(iconChipText())
-            onView(withText(R.string.ql_icon_app)).perform(click())
-            onView(withText(R.string.save)).perform(click())
+            onView(withText(iconChipText())).inRoot(isDialog()).perform(scrollTo(), click())
+            onView(withText(R.string.ql_icon_app)).inRoot(isDialog()).perform(click())
+            onView(withText(R.string.save)).inRoot(isDialog()).perform(click())
             instrumentation.waitForIdleSync()
         }
         assertEquals("app", Graph.quicklinks.get(link.id)!!.icon)
