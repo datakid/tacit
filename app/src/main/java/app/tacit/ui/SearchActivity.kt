@@ -341,7 +341,11 @@ class SearchActivity : Activity(), RowCallbacks {
         val strongIcons = IconSet(this, palette.foreground)
         val searchIcon = ImageView(this).apply {
             setImageDrawable(mutedIcons.make(R.drawable.ic_bar_search))
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            scaleType = ImageView.ScaleType.CENTER
+            contentDescription = getString(R.string.scope_title)
+            background = Ui.ripple(context, palette, oval = true)
+            isClickable = true
+            setOnClickListener { pickScope() }
         }
         val clearButton = ImageView(this).apply {
             setImageDrawable(mutedIcons.make(R.drawable.ic_bar_clear))
@@ -368,7 +372,7 @@ class SearchActivity : Activity(), RowCallbacks {
             }
             background = null
             textAlignment = View.TEXT_ALIGNMENT_VIEW_START
-            setPaddingRelative(Ui.dp(context, 12), Ui.dp(context, density.fieldPadDp), Ui.dp(context, 8), Ui.dp(context, density.fieldPadDp))
+            setPaddingRelative(0, Ui.dp(context, density.fieldPadDp), Ui.dp(context, 8), Ui.dp(context, density.fieldPadDp))
             minHeight = Ui.dp(context, 48)
             contentDescription = getString(R.string.search_hint)
             setOnEditorActionListener { _, actionId, event ->
@@ -393,8 +397,8 @@ class SearchActivity : Activity(), RowCallbacks {
 
         val field = Ui.row(this).apply {
             background = Ui.outline(context, palette, 14)
-            setPaddingRelative(Ui.dp(context, 14), 0, Ui.dp(context, 4), 0)
-            addView(searchIcon, LinearLayout.LayoutParams(Ui.dp(context, 24), Ui.dp(context, 24)))
+            setPaddingRelative(Ui.dp(context, 2), 0, Ui.dp(context, 4), 0)
+            addView(searchIcon, LinearLayout.LayoutParams(Ui.dp(context, 48), Ui.dp(context, 48)))
             addView(input, Ui.weight())
             addView(clearButton, LinearLayout.LayoutParams(Ui.dp(context, 48), Ui.dp(context, 48)))
         }
@@ -939,6 +943,48 @@ class SearchActivity : Activity(), RowCallbacks {
 
     private fun defaultEngine() = Graph.grammar.engines.firstOrNull { it.prefix == Graph.prefs.defaultEngine }
         ?: Graph.grammar.engines.first()
+
+    private fun pickScope() {
+        val grammar = Graph.grammar
+        val scopes = listOf(
+            R.string.scope_all to "",
+            R.string.scope_calculator to grammar.calculator,
+            R.string.scope_files to grammar.files,
+            R.string.scope_settings to grammar.settings,
+            R.string.scope_contacts to grammar.contacts,
+            R.string.scope_snippets to grammar.snippets,
+            R.string.scope_clipboard to grammar.clipboard
+        )
+        val labels = scopes.map { (label, prefix) ->
+            if (prefix.isBlank()) getString(label) else "${getString(label)}  ${prefix.trim()}"
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.scope_title)
+            .setItems(labels.toTypedArray()) { _, which ->
+                val parsed = grammar.parse(input.text.toString())
+                fill(scopes[which].second + parsed.text)
+            }
+            .show()
+    }
+
+    fun continueCalculation(value: String) {
+        fill(Graph.grammar.calculator + value + " ")
+    }
+
+    private fun fill(text: String) {
+        input.setText(text)
+        input.setSelection(input.text.length)
+        input.requestFocus()
+        showKeyboard()
+    }
+
+    override fun dispatchKeyShortcutEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_K && event.isCtrlPressed && event.action == KeyEvent.ACTION_DOWN) {
+            pickScope()
+            return true
+        }
+        return super.dispatchKeyShortcutEvent(event)
+    }
 
     private fun handleKey(keyCode: Int, event: KeyEvent): Boolean {
         if (event.action != KeyEvent.ACTION_DOWN) return false

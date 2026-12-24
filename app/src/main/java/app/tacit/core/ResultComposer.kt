@@ -82,7 +82,14 @@ class ResultComposer(
 
     private fun filterLocal(items: List<SearchItem>, text: String, limit: Int): List<SearchItem> {
         if (text.isEmpty()) return items.take(limit * 4)
-        val needle = Normalizer.normalize(text)
-        return items.filter { Normalizer.normalize(it.payload).contains(needle) }.take(limit * 4)
+        val needles = Normalizer.normalize(text).split(' ').filter { it.isNotEmpty() }
+        return items.asSequence()
+            .filter { it.subtitle != "hidden" }
+            .filter { item ->
+                val haystack = Normalizer.normalize(item.payload)
+                needles.all { haystack.contains(it) }
+            }
+            .take(limit * 4)
+            .toList()
     }
 }

@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="tacit_background">#FFFFFFFF</color>
-    <color name="tacit_foreground">#FF000000</color>
-    <color name="tacit_muted">#FF686868</color>
+    <color name="tacit_light_accent">#FFAD342E</color>
+    <color name="tacit_light_background">#FFFAF8F6</color>
+    <color name="tacit_dark_accent">#FFFF9387</color>
+    <color name="tacit_dark_background">#FF151416</color>
+    <color name="tacit_accent">#FFAD342E</color>
+    <color name="tacit_background">#FFFAF8F6</color>
+    <color name="tacit_foreground">#FF1D1A1B</color>
+    <color name="tacit_muted">#FF6B6163</color>
     <color name="icon_background">#FF1C1B19</color>
     <color name="icon_foreground">#FFF6F2EA</color>
     <bool name="light_bars">true</bool>

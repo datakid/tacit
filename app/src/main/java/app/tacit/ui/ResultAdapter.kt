@@ -120,7 +120,8 @@ class ResultAdapter(
         val overflow = IntArray(specs.size)
         var overflowCount = 0
         val selectedBackground = GradientDrawable().apply {
-            setColor(palette.surface)
+            setColor(palette.selected)
+            setStroke(Ui.dp(context, 1), (palette.accent and 0x00FFFFFF) or 0x40000000)
             cornerRadius = Ui.dp(context, 10).toFloat()
         }
         val kindDrawables = SparseArray<Drawable>()

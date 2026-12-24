@@ -188,22 +188,24 @@ class SettingsApplyTest {
     fun wallpaperShowsThroughOnlyWhenEnabled() {
         prefs.theme = "dark"
         ActivityScenario.launch(SearchActivity::class.java).use { scenario ->
-            assertTrue("plain background is not black", waitForBackdrop(Color.BLACK))
+            assertTrue("plain background is not the dark background", waitForBackdrop(context.getColor(R.color.tacit_dark_background)))
             away(scenario)
             prefs.showWallpaper = true
             back(scenario)
             val end = System.currentTimeMillis() + 8000
             var lit = false
+            val plain = context.getColor(R.color.tacit_dark_background)
+            val plainLight = Color.red(plain) + Color.green(plain) + Color.blue(plain)
             while (System.currentTimeMillis() < end && !lit) {
                 val pixel = backdrop()
-                lit = Color.red(pixel) + Color.green(pixel) + Color.blue(pixel) > 24
+                lit = abs(Color.red(pixel) + Color.green(pixel) + Color.blue(pixel) - plainLight) > 12
                 if (!lit) Thread.sleep(250)
             }
             assertTrue("wallpaper does not show through", lit)
             away(scenario)
             prefs.showWallpaper = false
             back(scenario)
-            assertTrue("background did not return to black", waitForBackdrop(Color.BLACK))
+            assertTrue("background did not return to dark", waitForBackdrop(context.getColor(R.color.tacit_dark_background)))
         }
     }
 
@@ -211,16 +213,16 @@ class SettingsApplyTest {
     fun themeChangeWhileAwayRecoloursSearch() {
         prefs.theme = "light"
         ActivityScenario.launch(SearchActivity::class.java).use { scenario ->
-            assertTrue("light theme is not white", waitForBackdrop(Color.WHITE))
+            assertTrue("light theme is not the light background", waitForBackdrop(context.getColor(R.color.tacit_light_background)))
             away(scenario)
             prefs.theme = "dark"
             back(scenario)
-            assertTrue("dark theme is not black", waitForBackdrop(Color.BLACK))
+            assertTrue("dark theme is not the dark background", waitForBackdrop(context.getColor(R.color.tacit_dark_background)))
             device.waitForIdle()
             away(scenario)
             prefs.theme = "light"
             back(scenario)
-            assertTrue("light theme did not return", waitForBackdrop(Color.WHITE))
+            assertTrue("light theme did not return", waitForBackdrop(context.getColor(R.color.tacit_light_background)))
         }
     }
 
@@ -283,11 +285,11 @@ class SettingsApplyTest {
         ActivityScenario.launch(SettingsActivity::class.java).use {
             clickText(context.getString(R.string.theme))
             clickText(context.getString(R.string.theme_dark))
-            assertTrue("settings did not turn black", waitForBackdrop(Color.BLACK))
+            assertTrue("settings did not turn black", waitForBackdrop(context.getColor(R.color.tacit_dark_background)))
             assertEquals("dark", prefs.theme)
             clickText(context.getString(R.string.theme))
             clickText(context.getString(R.string.theme_light))
-            assertTrue("settings did not turn white", waitForBackdrop(Color.WHITE))
+            assertTrue("settings did not turn white", waitForBackdrop(context.getColor(R.color.tacit_light_background)))
             assertEquals("light", prefs.theme)
         }
     }
@@ -307,7 +309,7 @@ class SettingsApplyTest {
     fun changesMadeInSettingsShowOnSearchAfterBack() {
         prefs.theme = "dark"
         ActivityScenario.launch(SearchActivity::class.java).use { scenario ->
-            assertTrue("search did not start black", waitForBackdrop(Color.BLACK))
+            assertTrue("search did not start black", waitForBackdrop(context.getColor(R.color.tacit_dark_background)))
             scenario.onActivity { assertEquals(0, shownClocks(it)) }
             val button = device.wait(Until.findObject(By.desc(context.getString(R.string.settings))), 5000)
             assertNotNull("settings button missing", button)
@@ -315,7 +317,7 @@ class SettingsApplyTest {
             clickText(context.getString(R.string.show_clock))
             clickText(context.getString(R.string.theme))
             clickText(context.getString(R.string.theme_light))
-            assertTrue("settings did not turn white", waitForBackdrop(Color.WHITE))
+            assertTrue("settings did not turn white", waitForBackdrop(context.getColor(R.color.tacit_light_background)))
             assertTrue("did not get back to search", backToSearch())
             Idle.await()
             val shown = waitForShownClocks(scenario, 1)
@@ -324,7 +326,7 @@ class SettingsApplyTest {
                 state = "destroyed=${it.isDestroyed} finishing=${it.isFinishing} id=${System.identityHashCode(it)} clocks=${views(it).count { v -> v is TextClock }}"
             }
             assertEquals("clock did not appear on search (showClock=${prefs.showClock}, $state)", 1, shown)
-            assertTrue("search did not turn white", waitForBackdrop(Color.WHITE))
+            assertTrue("search did not turn white", waitForBackdrop(context.getColor(R.color.tacit_light_background)))
             assertTrue(prefs.showClock)
         }
     }

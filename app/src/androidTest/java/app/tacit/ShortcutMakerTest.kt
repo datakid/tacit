@@ -445,6 +445,7 @@ class ShortcutMakerTest {
         val link = add(QuicklinkType.APP, app.payload, app.label)
         val intent = Intent(context, QuicklinksActivity::class.java).putExtra(QuicklinksActivity.EXTRA_EDIT, link.id)
         ActivityScenario.launch<QuicklinksActivity>(intent).use {
+            instrumentation.waitForIdleSync()
             tapText(iconChipText())
             onView(withText(R.string.ql_icon_app)).perform(click())
             onView(withText(R.string.save)).perform(click())

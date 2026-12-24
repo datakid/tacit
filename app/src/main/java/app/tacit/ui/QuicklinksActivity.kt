@@ -116,7 +116,11 @@ class QuicklinksActivity : Activity() {
         Ui.applyBars(window, Ui.isDark(this))
         reload()
         if (savedInstanceState == null) {
-            intent.getStringExtra(EXTRA_EDIT)?.let { id -> Graph.quicklinks.get(id)?.let { edit(it) } }
+            intent.getStringExtra(EXTRA_EDIT)?.let { id ->
+                window.decorView.post {
+                    if (!isFinishing && !isDestroyed) Graph.quicklinks.get(id)?.let { edit(it) }
+                }
+            }
         }
     }
 
