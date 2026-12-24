@@ -295,4 +295,13 @@
     <string name="profile_private">خاص</string>
     <string name="file_saved">تم الحفظ</string>
     <string name="import_failed">تعذّر استيراد هذا الملف</string>
+    <string name="scope_title">البحث في</string>
+    <string name="scope_all">كل شيء</string>
+    <string name="scope_calculator">الآلة الحاسبة</string>
+    <string name="scope_files">الملفات</string>
+    <string name="scope_settings">إعدادات النظام</string>
+    <string name="scope_contacts">جهات الاتصال</string>
+    <string name="scope_snippets">المقتطفات</string>
+    <string name="scope_clipboard">الحافظة</string>
+    <string name="menu_continue">متابعة الحساب</string>
 </resources>

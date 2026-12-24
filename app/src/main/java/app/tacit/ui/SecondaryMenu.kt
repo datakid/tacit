@@ -84,8 +84,13 @@ object SecondaryMenu {
             } else if (Graph.apps.isPinnedShortcut(item.key)) {
                 add(R.string.menu_unpin_shortcut) { Graph.apps.unpinShortcut(item.payload) }
             }
-            ItemKind.CALCULATOR, ItemKind.WEB -> add(R.string.menu_copy) {
-                Graph.clipboard.copy(if (item.kind == ItemKind.WEB) item.label else item.payload, false)
+            ItemKind.CALCULATOR, ItemKind.WEB -> {
+                add(R.string.menu_copy) {
+                    Graph.clipboard.copy(if (item.kind == ItemKind.WEB) item.label else item.payload, false)
+                }
+                if (item.kind == ItemKind.CALCULATOR && activity is SearchActivity && item.payload.toBigDecimalOrNull() != null) {
+                    add(R.string.menu_continue) { activity.continueCalculation(item.payload) }
+                }
             }
             else -> Unit
         }

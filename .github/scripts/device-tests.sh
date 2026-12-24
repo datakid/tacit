@@ -89,6 +89,8 @@ strictmode_report > strictmode-raw.txt
 } > strictmode.txt
 {
   echo "exit status: $status"
+  echo "--- gradle errors"
+  grep -m2 -A12 "What went wrong" device-tests.log | cut -c1-200 | head -30
   grep -h "TACIT_FILESCAN" logcat.txt | sed -E 's/^.*TACIT_FILESCAN: //' | head -c 1800
   echo
   echo "--- failures"

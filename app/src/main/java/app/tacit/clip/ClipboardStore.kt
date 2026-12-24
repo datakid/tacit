@@ -42,6 +42,7 @@ class ClipboardStore(private val context: Context, private val prefs: Prefs) {
     private val SENSITIVE_KEY = "android.content.extra.IS_SENSITIVE"
 
     private val file = File(context.filesDir, "clips.bin")
+    private val backup = File(context.filesDir, "clips.bin.bak")
     private val lock = Any()
     private var entries: MutableList<ClipEntry>? = null
     private val manager get() = context.getSystemService(ClipboardManager::class.java)
@@ -116,6 +117,7 @@ class ClipboardStore(private val context: Context, private val prefs: Prefs) {
     fun clear() = synchronized(lock) {
         load().clear()
         file.delete()
+        backup.delete()
     }
 
     fun copy(text: String, sensitive: Boolean) {
@@ -144,7 +146,7 @@ class ClipboardStore(private val context: Context, private val prefs: Prefs) {
         entries?.let { return it }
         val loaded = ArrayList<ClipEntry>()
         if (file.exists()) {
-            runCatching {
+            val read = runCatching {
                 val plain = Crypto.decrypt(file.readBytes())
                 DataInputStream(plain.inputStream()).use { input ->
                     repeat(input.readInt()) {
@@ -157,6 +159,11 @@ class ClipboardStore(private val context: Context, private val prefs: Prefs) {
                         loaded.add(ClipEntry(id, String(bytes, Charsets.UTF_8), time, sensitivity, expires))
                     }
                 }
+            }
+            if (read.isFailure) {
+                loaded.clear()
+                backup.delete()
+                file.renameTo(backup)
             }
         }
         entries = loaded

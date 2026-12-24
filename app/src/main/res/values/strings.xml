@@ -298,4 +298,13 @@
     <string name="profile_private">Private</string>
     <string name="file_saved">Saved</string>
     <string name="import_failed">Could not import this file</string>
+    <string name="scope_title">Search in</string>
+    <string name="scope_all">Everything</string>
+    <string name="scope_calculator">Calculator</string>
+    <string name="scope_files">Files</string>
+    <string name="scope_settings">System settings</string>
+    <string name="scope_contacts">Contacts</string>
+    <string name="scope_snippets">Snippets</string>
+    <string name="scope_clipboard">Clipboard</string>
+    <string name="menu_continue">Continue calculation</string>
 </resources>

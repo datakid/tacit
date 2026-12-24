@@ -22,7 +22,15 @@ import app.tacit.Graph
 import app.tacit.R
 import app.tacit.core.RowDensity
 
-class Palette(val background: Int, val foreground: Int, val muted: Int, val line: Int, val surface: Int)
+class Palette(
+    val background: Int,
+    val foreground: Int,
+    val muted: Int,
+    val line: Int,
+    val surface: Int,
+    val accent: Int,
+    val selected: Int
+)
 
 data class Look(
     val theme: String,
@@ -95,9 +103,11 @@ object Ui {
     }
 
     fun palette(context: Context): Palette = if (isDark(context)) {
-        Palette(Color.BLACK, Color.WHITE, 0xFF8A8A8A.toInt(), 0xFF2E2E2E.toInt(), 0xFF1A1A1A.toInt())
+        Palette(0xFF151416.toInt(), 0xFFF9F5F3.toInt(), 0xFFB6ADAE.toInt(), 0xFF37333A.toInt(), 0xFF232124.toInt(),
+            0xFFFF9387.toInt(), 0xFF382526.toInt())
     } else {
-        Palette(Color.WHITE, Color.BLACK, 0xFF686868.toInt(), 0xFFE2E2E2.toInt(), 0xFFEDEDED.toInt())
+        Palette(0xFFFAF8F6.toInt(), 0xFF1D1A1B.toInt(), 0xFF6B6163.toInt(), 0xFFE6DEDA.toInt(), 0xFFF1ECE9.toInt(),
+            0xFFAD342E.toInt(), 0xFFF8E1DE.toInt())
     }
 
     fun dp(context: Context, value: Int): Int =
