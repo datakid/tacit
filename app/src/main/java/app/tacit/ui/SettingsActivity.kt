@@ -175,7 +175,7 @@ class SettingsActivity : Activity() {
         action(getString(R.string.keys)) { showKeys() }
         action(getString(R.string.export_all)) {
             Actions.pick(this, Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType("application/json").putExtra(Intent.EXTRA_TITLE, "tacit-backup.json"), REQ_EXPORT)
+                .setType("application/json").putExtra(Intent.EXTRA_TITLE, "wick-backup.json"), REQ_EXPORT)
         }
         action(getString(R.string.import_all)) {
             Actions.pick(this, Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), REQ_IMPORT)

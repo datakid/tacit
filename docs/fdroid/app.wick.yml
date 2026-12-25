@@ -1,0 +1,28 @@
+Categories:
+  - System
+License: GPL-3.0-only
+SourceCode: https://github.com/datakid/wick
+IssueTracker: https://github.com/datakid/wick/issues
+Changelog: https://github.com/datakid/wick/releases
+
+AutoName: Wick
+
+RepoType: git
+Repo: https://github.com/datakid/wick.git
+
+Binaries: https://github.com/datakid/wick/releases/download/v%v/wick-v%v.apk
+
+Builds:
+  - versionName: 1.2.0
+    versionCode: 10200
+    commit: v1.2.0
+    subdir: app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: b2be024dd551be6772c9d0634b196999e3d47fe5570dba73d5ff0671e34cacbd
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.2.0
+CurrentVersionCode: 10200

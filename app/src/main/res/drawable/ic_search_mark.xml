@@ -2,22 +2,14 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M8.48,2.71V13.48A4.18,4.18 0 0 0 12.66,17.66H16.07"
-        android:strokeColor="@color/tacit_foreground"
-        android:strokeWidth="2.64" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M3.75,8.21H13.21"
-        android:strokeColor="@color/tacit_foreground"
-        android:strokeWidth="2.2" />
-    <path
-        android:fillColor="@color/tacit_foreground"
-        android:pathData="M15.41,14.47L19.81,17.66L15.41,20.86z"
-        android:strokeColor="@color/tacit_foreground"
-        android:strokeLineJoin="round"
-        android:strokeWidth="0.88" />
+    android:viewportWidth="66"
+    android:viewportHeight="66">
+    <group
+        android:translateX="-21"
+        android:translateY="-21">
+        <path
+            android:fillColor="@color/tacit_accent"
+            android:fillType="evenOdd"
+            android:pathData="M59.52 25.48C59.52 37.44 74.24 45.72 74.24 61.36C74.24 72.86 65.22 81.6 54 81.6C42.78 81.6 33.76 72.86 33.76 61.36C33.76 52.16 38.82 45.72 45.26 41.12C45.26 46.64 47.1 49.86 50.32 51.24C48.02 41.12 51.24 31.92 59.52 25.48ZM46.64 56.21C49.86 55.84 52.62 56.58 54 58.05C55.38 56.58 58.14 55.84 61.36 56.21V59.52C58.42 59.15 56.48 60.26 56.48 62.46V71.66C56.48 73.87 58.42 74.98 61.36 74.61V77.92C58.14 78.29 55.38 77.55 54 76.08C52.62 77.55 49.86 78.29 46.64 77.92V74.61C49.58 74.98 51.52 73.87 51.52 71.66V62.46C51.52 60.26 49.58 59.15 46.64 59.52Z" />
+    </group>
 </vector>

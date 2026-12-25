@@ -180,11 +180,11 @@ class PlatformContractTest {
     }
 
     @Test
-    fun launcherIconMarkIsPaperAndInsideTheSafeZone() {
+    fun launcherIconMarkIsAccentAndInsideTheSafeZone() {
         val size = 216
         val bitmap = layerBitmap(launcherIcon().foreground, size)
         assertTrue("mark is missing", markPixels(bitmap) > size * size * 4 / 100)
-        assertEquals(context.getColor(R.color.icon_foreground) and 0xFFFFFF, bitmap.getPixel(88, 80) and 0xFFFFFF)
+        assertEquals(context.getColor(R.color.icon_accent) and 0xFFFFFF, bitmap.getPixel(88, 120) and 0xFFFFFF)
         assertTrue("mark leaves the 66 dp safe zone", farthestMarkPixel(bitmap) <= size * 33.0 / 108.0)
     }
 

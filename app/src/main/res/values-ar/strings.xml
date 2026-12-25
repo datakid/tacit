@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_label">بحث Tacit</string>
+    <string name="widget_label">بحث Wick</string>
     <string name="search_hint">بحث</string>
     <string name="settings">الإعدادات</string>
     <string name="clear">مسح</string>
@@ -79,7 +79,7 @@
     <string name="ql_missing">الهدف غير موجود، تعديل؟</string>
     <string name="ql_missing_here">الهدف غير موجود. اختره من جديد.</string>
     <string name="ql_repick">اختر الهدف من جديد</string>
-    <string name="ql_contacts_off">فعّل جهات الاتصال من إعدادات Tacit أولًا</string>
+    <string name="ql_contacts_off">فعّل جهات الاتصال من إعدادات Wick أولًا</string>
     <string name="ql_no_numbers">لا يوجد رقم هاتف لجهة الاتصال هذه</string>
     <string name="ql_cant_keep">لم يحتفظ أندرويد بإذن الوصول إلى هذا العنصر. اختر عنصرًا آخر.</string>
     <string name="ql_created">تم إنشاء الرابط السريع: %1$s</string>
@@ -89,8 +89,8 @@
     <string name="ql_pin_removed">حُذف هذا الرابط السريع</string>
     <string name="menu_create_quicklink">إنشاء رابط سريع</string>
     <string name="menu_add_home">إضافة إلى الشاشة الرئيسية</string>
-    <string name="pin_add">إضافة إلى Tacit</string>
-    <string name="menu_unpin_shortcut">إزالة من Tacit</string>
+    <string name="pin_add">إضافة إلى Wick</string>
+    <string name="menu_unpin_shortcut">إزالة من Wick</string>
     <string name="ql_type_activity">شاشة تطبيق</string>
     <string name="ql_type_intent">نية مخصصة (Intent)</string>
     <string name="ql_choice_settings_explorer">مستكشف الإعدادات</string>
@@ -110,7 +110,7 @@
     <string name="ql_icon_app">أيقونة التطبيق</string>
     <string name="ql_icon_letters">حروف</string>
     <string name="ql_icon_letters_hint">حرف أو حرفان أو رقمان</string>
-    <string name="ql_legacy_added">أُضيف الاختصار إلى Tacit</string>
+    <string name="ql_legacy_added">أُضيف الاختصار إلى Wick</string>
     <string name="ql_intent_action">الإجراء (Action)</string>
     <string name="ql_intent_data">البيانات (URI)</string>
     <string name="ql_intent_mime">نوع MIME</string>
@@ -118,7 +118,7 @@
     <string name="ql_intent_component">المكوّن (الحزمة/الصنف)</string>
     <string name="ql_intent_need_target">أدخل إجراءً أو مكوّنًا</string>
     <string name="ql_intent_bad_field">راجع الإجراء والبيانات والنوع والفئات والمكوّن</string>
-    <string name="ql_intent_blocked">لا يمكن لنية أن تشير إلى شاشات Tacit أو ملفاته</string>
+    <string name="ql_intent_blocked">لا يمكن لنية أن تشير إلى شاشات Wick أو ملفاته</string>
     <string name="ql_intent_bad_extra">راجع المعاملات الإضافية: حتى 20، والأسماء حتى 100 حرف، والنص حتى 1000 حرف</string>
     <string name="ql_intent_unresolved">لا يوجد ما يفتح هذه النية. جرّبها أولًا أو راجع الحقول.</string>
     <string name="ql_extra_add">إضافة معامل</string>
@@ -171,12 +171,12 @@
     <string name="files_limit_reached">بلغت الفهرسة الحد الأقصى: فُهرس أول %1$s ملف فقط</string>
     <string name="files_permission_explain">الوصول إلى كل الملفات يبحث في كل شيء عدا Android/data و Android/obb. أو اختر مجلدات محددة بدلًا من ذلك.</string>
     <string name="clipboard">سجل الحافظة</string>
-    <string name="clipboard_limit">يسمح أندرويد لـ Tacit بقراءة الحافظة فقط أثناء فتحه. ما يُنسخ بين المرات لا يُحفظ.</string>
+    <string name="clipboard_limit">يسمح أندرويد لـ Wick بقراءة الحافظة فقط أثناء فتحه. ما يُنسخ بين المرات لا يُحفظ.</string>
     <string name="clip_off">سجل الحافظة متوقف. فعّله من الإعدادات.</string>
-    <string name="clip_empty">لا شيء محفوظ بعد. انسخ شيئًا من تطبيق آخر ثم افتح Tacit.</string>
-    <string name="save_text_label">حفظ في Tacit</string>
-    <string name="save_text_saved">تم الحفظ في Tacit</string>
-    <string name="save_text_off">فعّل سجل الحافظة من إعدادات Tacit أولًا</string>
+    <string name="clip_empty">لا شيء محفوظ بعد. انسخ شيئًا من تطبيق آخر ثم افتح Wick.</string>
+    <string name="save_text_label">حفظ في Wick</string>
+    <string name="save_text_saved">تم الحفظ في Wick</string>
+    <string name="save_text_off">فعّل سجل الحافظة من إعدادات Wick أولًا</string>
     <string name="save_text_skipped">لم يُحفظ: طويل جدًا أو يبدو حساسًا</string>
     <string name="clip_days">الاحتفاظ بالأيام (0 = للأبد)</string>
     <string name="clip_max">الاحتفاظ بالعناصر (0 = بلا حد)</string>
@@ -224,10 +224,10 @@
     <string name="export_all">تصدير كل شيء</string>
     <string name="import_all">استيراد</string>
     <string name="import_confirm">استبدال إعداداتك و%1$d اسمًا مستعارًا و%2$d مقتطفًا و%3$d رابطًا سريعًا بالنسخة الاحتياطية؟</string>
-    <string name="import_invalid">هذا الملف ليس نسخة احتياطية من Tacit</string>
+    <string name="import_invalid">هذا الملف ليس نسخة احتياطية من Wick</string>
     <string name="share_crash">مشاركة آخر عطل</string>
     <string name="rebuild_index">إعادة بناء الفهرس</string>
-    <string name="about_line">Tacit. بلا إنترنت. بلا تتبع. GPL-3.0.</string>
+    <string name="about_line">Wick. بلا إنترنت. بلا تتبع. GPL-3.0.</string>
 
     <string name="files_all_access">الوصول إلى كل الملفات</string>
     <string name="files_choose_folders">اختيار مجلدات</string>
@@ -242,8 +242,8 @@
     <string name="clip_locked_hint">اضغط لفتح القفل</string>
     <string name="clip_unlock_title">فتح قفل الحافظة</string>
 
-    <string name="welcome_title">أهلًا بك في Tacit</string>
-    <string name="welcome_body">اكتب للعثور على التطبيقات والإعدادات والإجراءات السريعة. جهات الاتصال والملفات والحافظة متوقفة حتى تفعّلها من الإعدادات. لا يملك Tacit أي وصول إلى الإنترنت.</string>
+    <string name="welcome_title">أهلًا بك في Wick</string>
+    <string name="welcome_body">اكتب للعثور على التطبيقات والإعدادات والإجراءات السريعة. جهات الاتصال والملفات والحافظة متوقفة حتى تفعّلها من الإعدادات. لا يملك Wick أي وصول إلى الإنترنت.</string>
     <string name="welcome_home">اجعله شاشتي الرئيسية</string>
     <string name="welcome_ok">فهمت</string>
     <string name="welcome_rows">الصفوف</string>

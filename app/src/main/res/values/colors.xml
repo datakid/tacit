@@ -8,7 +8,7 @@
     <color name="tacit_background">#FFFAF8F6</color>
     <color name="tacit_foreground">#FF1D1A1B</color>
     <color name="tacit_muted">#FF6B6163</color>
-    <color name="icon_background">#FF1C1B19</color>
-    <color name="icon_foreground">#FFF6F2EA</color>
+    <color name="icon_background">#FF151416</color>
+    <color name="icon_accent">#FFFF9387</color>
     <bool name="light_bars">true</bool>
 </resources>

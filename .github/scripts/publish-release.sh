@@ -16,18 +16,18 @@ fi
 
 case "$tag" in
   *-*)
-    apk="tacit-${tag}-debug.apk"
+    apk="wick-${tag}-debug.apk"
     cp "$(ls app/build/outputs/apk/debug/*.apk | head -1)" "$apk"
-    gh release create "$tag" "$apk" --target "$sha" --prerelease --title "Tacit ${tag}" --notes-file "$notes"
+    gh release create "$tag" "$apk" --target "$sha" --prerelease --title "Wick ${tag}" --notes-file "$notes"
     ;;
   *)
     dir="release-assets"
-    unsigned="tacit-${tag}-unsigned.apk"
+    unsigned="wick-${tag}-unsigned.apk"
     rm -rf "$dir"
     mkdir -p "$dir"
     cp "$(ls app/build/outputs/apk/release/*.apk | head -1)" "${dir}/${unsigned}"
     (cd "$dir" && sha256sum "$unsigned" > SHA256SUMS)
-    gh release create "$tag" "${dir}/${unsigned}" "${dir}/SHA256SUMS" --draft --target "$sha" --title "Tacit ${tag}" --notes-file "$notes"
+    gh release create "$tag" "${dir}/${unsigned}" "${dir}/SHA256SUMS" --draft --target "$sha" --title "Wick ${tag}" --notes-file "$notes"
     echo "draft ${tag} created with the unsigned APK; sign it outside GitHub and upload the signed APK (docs/SIGNING.md)"
     ;;
 esac

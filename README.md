@@ -1,20 +1,20 @@
-<img src="fastlane/metadata/android/en-US/images/icon.png" width="96" height="96" alt="Tacit icon">
+<img src="fastlane/metadata/android/en-US/images/icon.png" width="96" height="96" alt="Wick icon">
 
-# Tacit
+# Wick
 
-A keyboard-first, offline, black-and-white Android launcher. You type, press Enter, and it's done. Inspired by KISS Launcher, built for F-Droid. "Raycast for Android."
+A keyboard-first, offline, Android launcher in warm charcoal and coral. You type, press Enter, and it's done. Inspired by KISS Launcher, built for F-Droid. "Raycast for Android."
 
-> **Status: 1.1.3 release candidate** (stable release notes in `docs/release-notes/v1.1.3.md`; the owner signs and publishes it). CI builds it, runs the unit tests, and runs the device tests on Android 14, 15 and 16 emulators; a non-blocking CI job also runs the benchmark module on an API 35 emulator and prints a trend. Nothing here has been measured on a real phone, and there are no benchmark numbers from real devices. See `docs/HANDOFF.md`.
+> Wick is a fork of [Tacit](https://github.com/nickburser122/tacit). CI builds it and runs the unit and device tests on Android 14, 15 and 16 emulators. Nothing has been measured on a real phone. See `docs/HANDOFF.md`.
 
 ## Features
-- **First run**: a small card over the list says what Tacit does and offers to make it your home app. It shows once per install.
+- **First run**: a small card over the list says what Wick does and offers to make it your home app. It shows once per install.
 - **Search screen**: a single search field with the keyboard already up and autocorrect suppressed (`TYPE_TEXT_VARIATION_FILTER`, or the stricter `textVisiblePassword` option). Results sit next to the bar, which is at the bottom by default. Clock and date are optional.
 - **Fuzzy search tiers**: exact alias > alias prefix > exact name > name prefix > word prefix > initials > letters in order > typo on a word prefix.
   - Typo budget: no typos for 1–2 letters, 1 edit for 3–5, 2 edits for 6+. The first letter must match unless two letters are swapped.
   - Multi-word queries match each word in any order.
   - Examples: `gos` → Asmaa Gouda, `ag`, `asm gou`, `wfi` → Wi-Fi, `blutooth`, `yt` → YouTube.
 - **Arabic**: letter folding (أ/إ/آ→ا, ة→ه, ى→ي, harakat, tatweel, Arabic-Indic and Persian digits). Arabic names also get Latin sound-alike variants (g/j, q/k, vowel forms), so `asmaa` finds أسماء جودة. This can be turned off.
-- **Apps**: all profiles (work profile, Android 15 Private Space label). Searches app shortcuts when Tacit is the default home app. Long-press gives aliases, pin, app info, notifications, uninstall and hide.
+- **Apps**: all profiles (work profile, Android 15 Private Space label). Searches app shortcuts when Wick is the default home app. Long-press gives aliases, pin, app info, notifications, uninstall and hide.
 - **Contacts** (opt-in): Call (dialer, or a direct call if enabled), Message (SMS app), WhatsApp and WhatsApp Business.
   - WhatsApp opens the chat directly through WhatsApp's own contact entry; otherwise it uses `wa.me` with the default country code.
   - A contact with several numbers uses the marked primary number, otherwise you pick one.
@@ -29,17 +29,17 @@ A keyboard-first, offline, black-and-white Android launcher. You type, press Ent
   - per-app info, notification and in-app settings pages
 
   Also: a flashlight toggle, and a "Search system settings" row where the device supports it.
-- **Files** (opt-in): two ways to grant access. **All files access** indexes every shared volume (skipping Android/data and Android/obb): MediaStore first, which takes a fraction of a second, then a walk of the disk at most once a day and whenever you press Rescan. **Choose folders** is for people who decline that: grant individual folders through Android's picker, and Tacit remembers them across reboots (persisted tree grants walked with DocumentsContract). Android won't let you pick the storage root or the Download root this way. Granted folders can be added or removed in Settings.
-  - The index is a compact binary file. A scan runs on its own low-priority thread; the first one shows "Indexing files… N found" and early results, and the index refreshes on its own when you open Tacit or Settings and Android reports changes. Search runs on another thread and cancels on each keystroke.
+- **Files** (opt-in): two ways to grant access. **All files access** indexes every shared volume (skipping Android/data and Android/obb): MediaStore first, which takes a fraction of a second, then a walk of the disk at most once a day and whenever you press Rescan. **Choose folders** is for people who decline that: grant individual folders through Android's picker, and Wick remembers them across reboots (persisted tree grants walked with DocumentsContract). Android won't let you pick the storage root or the Download root this way. Granted folders can be added or removed in Settings.
+  - The index is a compact binary file. A scan runs on its own low-priority thread; the first one shows "Indexing files… N found" and early results, and the index refreshes on its own when you open Wick or Settings and Android reports changes. Search runs on another thread and cancels on each keystroke.
   - Filters: `ext:pdf`, `in:download`, `*.jpg`, `report pdf`.
-  - Opens files through Tacit's own read-only provider. Long-press gives share, open folder, copy path.
+  - Opens files through Wick's own read-only provider. Long-press gives share, open folder, copy path.
 - **Clipboard history** (opt-in):
-  - Saved when Tacit's window gets focus, and only when the clip's timestamp is new, which avoids repeated "pasted" toasts.
+  - Saved when Wick's window gets focus, and only when the clip's timestamp is new, which avoids repeated "pasted" toasts.
   - Detects card numbers (Luhn), IBANs (mod-97), one-time codes, tokens, private keys, and Android's own "sensitive" flag. Policy per setting: never store, delete after 1 minute, or store with the preview hidden.
   - Encrypted with AES-256-GCM (key in Android Keystore). Retention in days and/or items, where 0 means forever.
   - FLAG_SECURE while the clipboard is visible (`cb ` prefix).
-  - Optional **lock**: fingerprint, face or screen lock (platform `BiometricPrompt`, no library) before the clipboard is shown. It locks again whenever Tacit leaves the screen.
-- **Quicklinks**: your own rows (Settings → Quicklinks, or Create quicklink in any row's long-press menu). A quicklink opens a web address, an app deep link, a file, a folder, a setting, an app, a screen inside another app (pick it from a list, with a Settings explorer), a custom intent (action, data, type, categories, component and extras, with Try), a shortcut made by an older app (Legacy shortcut), or a contact action (call, SMS, WhatsApp). Each has an icon: standard, the app's icon, or one or two letters. Web templates take `{query}`, `{clipboard}` and `{date}`. A link whose target is gone opens its editor instead of failing. It can be pinned to the home screen; while Tacit is the home app, a shortcut another app pins is added to Tacit after a confirmation and can be removed from its long-press menu; renaming it updates the pinned shortcut and deleting it disables the shortcut with a message.
+  - Optional **lock**: fingerprint, face or screen lock (platform `BiometricPrompt`, no library) before the clipboard is shown. It locks again whenever Wick leaves the screen.
+- **Quicklinks**: your own rows (Settings → Quicklinks, or Create quicklink in any row's long-press menu). A quicklink opens a web address, an app deep link, a file, a folder, a setting, an app, a screen inside another app (pick it from a list, with a Settings explorer), a custom intent (action, data, type, categories, component and extras, with Try), a shortcut made by an older app (Legacy shortcut), or a contact action (call, SMS, WhatsApp). Each has an icon: standard, the app's icon, or one or two letters. Web templates take `{query}`, `{clipboard}` and `{date}`. A link whose target is gone opens its editor instead of failing. It can be pinned to the home screen; while Wick is the home app, a shortcut another app pins is added to Wick after a confirmation and can be removed from its long-press menu; renaming it updates the pinned shortcut and deleting it disables the shortcut with a message.
 - **Aliases**:
   - Several per item, comma-separated (Arabic comma works too). One table per category: Apps, Contacts, Settings, Snippets, Shortcuts.
   - One alias can sit on several items; all of them rank at the top, and shared aliases are listed above the table.
@@ -53,7 +53,7 @@ A keyboard-first, offline, black-and-white Android launcher. You type, press Ent
   - Enter copies the result.
 - **Web search**: DuckDuckGo (default), Google, Wikipedia, YouTube, OpenStreetMap. Engines are editable in Settings. The query opens in your browser.
 - **Row size and app drawer**: rows are Comfortable (64 dp, large icons) by default or Compact (48 dp, small icons, the subtitle on the same line), in Settings → Look or on the first-run card. An optional app drawer, off by default, adds an Apps button beside Settings: an A–Z list of installed apps with a letter strip. Long-press works as in search. A System settings tab can be added next to Apps (Settings → Look). Touching the Apps button builds the list and starts drawing the first screenful of icons before the drawer opens. There is no Files tab (decision 85).
-- **Ways to open it**: default Home, Assistant (minimal voice service stub, no voice features), Quick Settings tile, Tacit's own search-bar widget for other launchers, launcher app shortcuts, hardware keys (↑ ↓ Enter Tab Esc).
+- **Ways to open it**: default Home, Assistant (minimal voice service stub, no voice features), Quick Settings tile, Wick's own search-bar widget for other launchers, launcher app shortcuts, hardware keys (↑ ↓ Enter Tab Esc).
 - Export and import of everything as one JSON file. Import first shows how many aliases, snippets and quicklinks the file holds and replaces your data only after you confirm. Offline crash log with "Share last crash". Backup is disabled.
 - **Arabic** translation of every screen; RTL layout.
 
@@ -71,8 +71,8 @@ Web prefixes need the trailing space, so `ytmusic` still finds the app.
 | `ui.SettingsActivity`, `ui.AliasesActivity`, `ui.SnippetsActivity` | internal screens (Settings and Aliases are also launcher shortcuts) |
 | `system.TacitTile` | Quick Settings tile |
 | `system.SearchWidget` | search-bar widget for other launchers |
-| `system.AssistService` + session + recognition stubs | lets Tacit be picked as the default assistant |
-| `actions.TacitFileProvider` | read-only `content://app.tacit.files/<path>` for opening files |
+| `system.AssistService` + session + recognition stubs | lets Wick be picked as the default assistant |
+| `actions.TacitFileProvider` | read-only `content://app.wick.files/<path>` for opening files |
 
 ## Privacy
 - No manifest declares the INTERNET permission, and `RepoRulesTest` fails the build if one does. Web search, links and WhatsApp open in your browser or in the other app.

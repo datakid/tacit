@@ -7,7 +7,7 @@
         android:shortcutShortLabel="@string/shortcut_settings">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="app.tacit"
+            android:targetPackage="app.wick"
             android:targetClass="app.tacit.ui.SettingsActivity" />
     </shortcut>
     <shortcut
@@ -17,7 +17,7 @@
         android:shortcutShortLabel="@string/shortcut_aliases">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="app.tacit"
+            android:targetPackage="app.wick"
             android:targetClass="app.tacit.ui.AliasesActivity" />
     </shortcut>
 </shortcuts>

@@ -7,7 +7,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "app.tacit"
+        applicationId = "app.wick"
         minSdk = 29
         targetSdk = 36
         versionCode = 10200

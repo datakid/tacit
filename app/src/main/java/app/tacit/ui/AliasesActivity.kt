@@ -199,7 +199,7 @@ class AliasesActivity : Activity() {
 
     private fun exportCsv() {
         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-            .setType("text/csv").putExtra(Intent.EXTRA_TITLE, "tacit-aliases-${category.slug}.csv")
+            .setType("text/csv").putExtra(Intent.EXTRA_TITLE, "wick-aliases-${category.slug}.csv")
         Actions.pick(this, intent, REQUEST_EXPORT)
     }
 

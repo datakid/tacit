@@ -19,7 +19,7 @@ for cls in app.tacit.benchmark.TypingBenchmark app.tacit.benchmark.ColdStartSect
   echo "$short exit $code after $((SECONDS - start)) s" >> benchmark-exit.txt
   if [ "$code" -ne 0 ]; then
     status=1
-    adb shell am force-stop app.tacit > /dev/null 2>&1
+    adb shell am force-stop app.wick > /dev/null 2>&1
     adb shell am force-stop app.tacit.benchmark > /dev/null 2>&1
     ./gradlew --stop > /dev/null 2>&1
   fi

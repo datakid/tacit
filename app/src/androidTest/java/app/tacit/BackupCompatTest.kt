@@ -324,7 +324,7 @@ class BackupCompatTest {
         val granted = "intent:#Intent;action=android.intent.action.VIEW;launchFlags=0x1;end"
         val array = JSONArray()
             .put(backupItem("i0000001", QuicklinkType.INTENT, good))
-            .put(backupItem("i0000002", QuicklinkType.INTENT, "intent:#Intent;component=app.tacit/.ui.SettingsActivity;end"))
+            .put(backupItem("i0000002", QuicklinkType.INTENT, "intent:#Intent;component=app.wick/app.tacit.ui.SettingsActivity;end"))
             .put(backupItem("i0000003", QuicklinkType.INTENT, "intent://sdcard/x#Intent;scheme=file;action=android.intent.action.VIEW;end"))
             .put(backupItem("i0000004", QuicklinkType.INTENT, granted))
             .put(backupItem("i0000005", QuicklinkType.INTENT, IntentSanitizer.encode(Intent(Intent.ACTION_VIEW, Uri.parse("content://$own.files/shared/a.txt")))))

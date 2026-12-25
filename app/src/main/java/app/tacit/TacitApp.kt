@@ -37,7 +37,7 @@ object CrashLog {
 
 object BuildInfo {
     fun describe(): String =
-        "Tacit ${BuildConfigProxy.versionName} on Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
+        "Wick ${BuildConfigProxy.versionName} on Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
 }
 
 object BuildConfigProxy {

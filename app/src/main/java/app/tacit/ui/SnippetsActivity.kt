@@ -42,7 +42,7 @@ class SnippetsActivity : Activity() {
         tools.addView(View(this), LinearLayout.LayoutParams(gap, 1))
         tools.addView(Ui.chip(this, palette, getString(R.string.export_csv)) {
             Actions.pick(this, Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType("text/csv").putExtra(Intent.EXTRA_TITLE, "tacit-snippets.csv"), 51)
+                .setType("text/csv").putExtra(Intent.EXTRA_TITLE, "wick-snippets.csv"), 51)
         })
         tools.addView(View(this), LinearLayout.LayoutParams(gap, 1))
         tools.addView(Ui.chip(this, palette, getString(R.string.import_csv)) {
