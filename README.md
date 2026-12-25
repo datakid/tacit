@@ -6,6 +6,13 @@ A keyboard-first, offline, Android launcher in warm charcoal and coral. You type
 
 > Wick is a fork of [Tacit](https://github.com/nickburser122/tacit). CI builds it and runs the unit and device tests on Android 14, 15 and 16 emulators. Nothing has been measured on a real phone. See `docs/HANDOFF.md`.
 
+## Screenshots
+
+<table>
+<tr><td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="240" alt="Wick results, dark"></td><td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="240" alt="Wick home, dark"></td><td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="240" alt="Wick calculator, dark"></td></tr>
+<tr><td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="240" alt="Wick results, light"></td><td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="240" alt="Wick home, light"></td><td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="240" alt="Wick calculator, light"></td></tr>
+</table>
+
 ## Features
 - **First run**: a small card over the list says what Wick does and offers to make it your home app. It shows once per install.
 - **Search screen**: a single search field with the keyboard already up and autocorrect suppressed (`TYPE_TEXT_VARIATION_FILTER`, or the stricter `textVisiblePassword` option). Results sit next to the bar, which is at the bottom by default. Clock and date are optional.
