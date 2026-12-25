@@ -7,7 +7,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
 
 object Targets {
-    const val TACIT = "app.tacit"
+    const val TACIT = "app.wick"
     const val TACIT_ACTIVITY = "app.tacit.ui.SearchActivity"
     const val KISS = "fr.neamar.kiss"
     const val SEARCH_FIELD_ID = "search_input"

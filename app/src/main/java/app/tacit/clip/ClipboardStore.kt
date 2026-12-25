@@ -121,7 +121,7 @@ class ClipboardStore(private val context: Context, private val prefs: Prefs) {
     }
 
     fun copy(text: String, sensitive: Boolean) {
-        val clip = ClipData.newPlainText("Tacit", text)
+        val clip = ClipData.newPlainText("Wick", text)
         if (sensitive && Build.VERSION.SDK_INT >= 31) {
             val extras = PersistableBundle()
             extras.putBoolean(SENSITIVE_KEY, true)

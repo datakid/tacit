@@ -1,4 +1,4 @@
-Tacit is a launcher you drive with the keyboard. Open it, type a few letters, press Enter. The keyboard is already up, results sit next to the search bar, and everything runs on your phone.
+Wick is a launcher you drive with the keyboard. Open it, type a few letters, press Enter. The keyboard is already up, results sit next to the search bar, and everything runs on your phone.
 
 <b>What you can type</b>
 • Apps, with typo-tolerant matching, initials and your own aliases. Work profile and Private Space apps included.
@@ -9,7 +9,7 @@ Tacit is a launcher you drive with the keyboard. Open it, type a few letters, pr
 • Contacts, files and clipboard history, each off until you turn it on.
 
 <b>Look and feel</b>
-• Black and white, light or dark, with comfortable or compact rows.
+• Warm charcoal or paper, coral accent, dark or light, with comfortable or compact rows.
 • Optional A–Z app drawer with a letter strip, off by default.
 • Arabic translation of every screen and full right-to-left layout.
 
@@ -19,6 +19,6 @@ Tacit is a launcher you drive with the keyboard. Open it, type a few letters, pr
 • Clipboard history is encrypted on the device, can hide sensitive clips, and can be locked with your fingerprint or screen lock.
 • Export or import everything as one file. Backup is off.
 
-Tacit can be your home app, your assistant, a Quick Settings tile, or a search-bar widget in another launcher.
+Wick can be your home app, your assistant, a Quick Settings tile, or a search-bar widget in another launcher.
 
 Free software, GPL-3.0.

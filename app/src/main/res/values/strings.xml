@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Tacit</string>
-    <string name="widget_label">Tacit search</string>
+    <string name="app_name" translatable="false">Wick</string>
+    <string name="widget_label">Wick search</string>
     <string name="search_hint">Search</string>
     <string name="settings">Settings</string>
     <string name="clear">Clear</string>
@@ -81,7 +81,7 @@
     <string name="ql_missing">Target missing, edit?</string>
     <string name="ql_missing_here">This target is missing. Choose it again.</string>
     <string name="ql_repick">Choose the target again</string>
-    <string name="ql_contacts_off">Turn on Contacts in Tacit settings first</string>
+    <string name="ql_contacts_off">Turn on Contacts in Wick settings first</string>
     <string name="ql_no_numbers">This contact has no phone number</string>
     <string name="ql_cant_keep">Android did not keep access to that item. Choose another.</string>
     <string name="ql_created">Quicklink created: %1$s</string>
@@ -91,8 +91,8 @@
     <string name="ql_pin_removed">This quicklink was deleted</string>
     <string name="menu_create_quicklink">Create quicklink</string>
     <string name="menu_add_home">Add to home screen</string>
-    <string name="pin_add">Add to Tacit</string>
-    <string name="menu_unpin_shortcut">Remove from Tacit</string>
+    <string name="pin_add">Add to Wick</string>
+    <string name="menu_unpin_shortcut">Remove from Wick</string>
     <string name="ql_type_activity">App screen</string>
     <string name="ql_type_intent">Custom intent</string>
     <string name="ql_choice_settings_explorer">Settings explorer</string>
@@ -112,7 +112,7 @@
     <string name="ql_icon_app">App icon</string>
     <string name="ql_icon_letters">Letters</string>
     <string name="ql_icon_letters_hint">1–2 letters or digits</string>
-    <string name="ql_legacy_added">Shortcut added to Tacit</string>
+    <string name="ql_legacy_added">Shortcut added to Wick</string>
     <string name="ql_intent_action">Action</string>
     <string name="ql_intent_data">Data (URI)</string>
     <string name="ql_intent_mime">MIME type</string>
@@ -120,7 +120,7 @@
     <string name="ql_intent_component">Component (package/class)</string>
     <string name="ql_intent_need_target">Enter an action or a component</string>
     <string name="ql_intent_bad_field">Check the action, data, type, categories and component</string>
-    <string name="ql_intent_blocked">An intent can’t point at Tacit’s own screens or files</string>
+    <string name="ql_intent_blocked">An intent can’t point at Wick’s own screens or files</string>
     <string name="ql_intent_bad_extra">Check the extras: up to 20, names up to 100 characters, text up to 1,000</string>
     <string name="ql_intent_unresolved">Nothing found that opens this intent. Use Try first or check the fields.</string>
     <string name="ql_extra_add">Add extra</string>
@@ -174,12 +174,12 @@
     <string name="files_limit_reached">Limit reached: only the first %1$s files are indexed</string>
     <string name="files_permission_explain">All files access searches everything except Android/data and Android/obb. Or choose specific folders instead.</string>
     <string name="clipboard">Clipboard history</string>
-    <string name="clipboard_limit">Android lets Tacit read the clipboard only while Tacit is open. Copies made between visits are missed.</string>
+    <string name="clipboard_limit">Android lets Wick read the clipboard only while Wick is open. Copies made between visits are missed.</string>
     <string name="clip_off">Clipboard history is off. Turn it on in Settings.</string>
-    <string name="clip_empty">Nothing saved yet. Copy something in another app, then open Tacit.</string>
-    <string name="save_text_label">Save to Tacit</string>
-    <string name="save_text_saved">Saved to Tacit</string>
-    <string name="save_text_off">Turn on Clipboard history in Tacit settings first</string>
+    <string name="clip_empty">Nothing saved yet. Copy something in another app, then open Wick.</string>
+    <string name="save_text_label">Save to Wick</string>
+    <string name="save_text_saved">Saved to Wick</string>
+    <string name="save_text_off">Turn on Clipboard history in Wick settings first</string>
     <string name="save_text_skipped">Not saved: too long or looks sensitive</string>
     <string name="clip_days">Keep for days (0 = forever)</string>
     <string name="clip_max">Keep items (0 = unlimited)</string>
@@ -227,10 +227,10 @@
     <string name="export_all">Export everything</string>
     <string name="import_all">Import</string>
     <string name="import_confirm">Replace your settings, %1$d aliases, %2$d snippets and %3$d quicklinks with the backup?</string>
-    <string name="import_invalid">This file is not a Tacit backup</string>
+    <string name="import_invalid">This file is not a Wick backup</string>
     <string name="share_crash">Share last crash</string>
     <string name="rebuild_index">Rebuild index</string>
-    <string name="about_line">Tacit. Offline. No tracking. GPL-3.0.</string>
+    <string name="about_line">Wick. Offline. No tracking. GPL-3.0.</string>
 
     <string name="files_all_access">All files access</string>
     <string name="files_choose_folders">Choose folders</string>
@@ -245,8 +245,8 @@
     <string name="clip_locked_hint">Tap to unlock</string>
     <string name="clip_unlock_title">Unlock clipboard</string>
 
-    <string name="welcome_title">Welcome to Tacit</string>
-    <string name="welcome_body">Type to find apps, settings and quick actions. Contacts, files and clipboard stay off until you turn them on in Settings. Tacit has no internet access.</string>
+    <string name="welcome_title">Welcome to Wick</string>
+    <string name="welcome_body">Type to find apps, settings and quick actions. Contacts, files and clipboard stay off until you turn them on in Settings. Wick has no internet access.</string>
     <string name="welcome_home">Make it my home</string>
     <string name="welcome_ok">Got it</string>
     <string name="welcome_rows">Rows</string>

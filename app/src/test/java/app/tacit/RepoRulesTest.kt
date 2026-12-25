@@ -87,9 +87,9 @@ class RepoRulesTest {
 
     @Test
     fun fdroidRecipeDraftIsPresentAndFree() {
-        val recipe = File(repoRoot(), "docs/fdroid/app.tacit.yml").readText()
+        val recipe = File(repoRoot(), "docs/fdroid/app.wick.yml").readText()
         assertTrue(recipe.contains("License: GPL-3.0-only"))
-        assertTrue(recipe.contains("Repo: https://github.com/nickburser122/tacit.git"))
+        assertTrue(recipe.contains("Repo: https://github.com/datakid/wick.git"))
     }
 
     @Test

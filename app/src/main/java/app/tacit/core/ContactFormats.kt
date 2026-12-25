@@ -9,9 +9,9 @@ class ExportContact(val name: String, val numbers: List<ExportNumber>)
 class ExportCount(val contacts: Int, val numbers: Int)
 
 enum class ExportKind(val key: String, val mime: String, val fileName: String) {
-    VCARD("vcard", "text/x-vcard", "tacit-contacts.vcf"),
-    CSV("csv", "text/csv", "tacit-contacts.csv"),
-    NUMBERS("numbers", "text/plain", "tacit-numbers.txt");
+    VCARD("vcard", "text/x-vcard", "wick-contacts.vcf"),
+    CSV("csv", "text/csv", "wick-contacts.csv"),
+    NUMBERS("numbers", "text/plain", "wick-numbers.txt");
 
     companion object {
         fun of(key: String): ExportKind? = values().firstOrNull { it.key == key }

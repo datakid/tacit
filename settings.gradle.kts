@@ -12,6 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Tacit"
+rootProject.name = "Wick"
 include(":app")
 include(":benchmark")

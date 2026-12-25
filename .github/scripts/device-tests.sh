@@ -22,7 +22,7 @@ for cls in ${1//,/ }; do
       adb root
       sleep 3
       adb wait-for-device
-      pid=$(adb shell pidof app.tacit | tr -d '\r')
+      pid=$(adb shell pidof app.wick | tr -d '\r')
       echo "app pid: $pid"
       adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity|ResumedActivity"
       adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp|mFocusedWindow"
