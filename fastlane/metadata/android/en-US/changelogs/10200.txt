@@ -1,1 +1,1 @@
-Tacit’s fork is now Wick: new name and icon, warm theme, search scope picker (Ctrl+K), everyday calculations, file size and date filters, and safer clipboard history.
+Ember theme, search scope picker (Ctrl+K), everyday calculations, file size and date filters, multi-word clipboard search, and a fix that protects clipboard history.

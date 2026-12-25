@@ -13,9 +13,9 @@ Repo: https://github.com/datakid/wick.git
 Binaries: https://github.com/datakid/wick/releases/download/v%v/wick-v%v.apk
 
 Builds:
-  - versionName: 1.2.0
-    versionCode: 10200
-    commit: v1.2.0
+  - versionName: 1.3.0
+    versionCode: 10300
+    commit: v1.3.0
     subdir: app
     gradle:
       - yes
@@ -24,5 +24,5 @@ AllowedAPKSigningKeys: b2be024dd551be6772c9d0634b196999e3d47fe5570dba73d5ff0671e
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.2.0
-CurrentVersionCode: 10200
+CurrentVersion: 1.3.0
+CurrentVersionCode: 10300
