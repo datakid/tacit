@@ -76,7 +76,7 @@ class ScreenshotTest {
         rows.add(SearchItem("snip:1", ItemKind.SNIPPET, "Email signature", "Snippet"))
         rows.add(SearchItem("clip:1", ItemKind.CLIPBOARD, "Meeting link", "2 min ago"))
         rows.add(SearchItem("calc", ItemKind.CALCULATOR, "1,250", "15% of 8,333", payload = "1250"))
-        rows.add(SearchItem("web:d", ItemKind.WEB, "tacit launcher", "DuckDuckGo", payload = "x"))
+        rows.add(SearchItem("web:d", ItemKind.WEB, "wick launcher", "DuckDuckGo", payload = "x"))
         rows.add(SearchItem("ql:1", ItemKind.ACTION, "GitHub", "github.com", payload = "ql|1"))
         rows.add(SearchItem("num:call", ItemKind.ACTION, "Call +20 100 123 4567", "Phone", payload = "dial|1"))
         rows.addAll(Graph.apps.items().take(2))
@@ -238,6 +238,44 @@ class ScreenshotTest {
 
     @Test
     fun narrow() = capture("narrow", "light", arabic = false, typed = true, wide = false)
+
+    private fun demoStatusBar(on: Boolean) {
+        val send = "am broadcast -a com.android.systemui.demo -e command"
+        if (!on) {
+            shell("$send exit")
+            return
+        }
+        shell("settings put global sysui_demo_allowed 1")
+        shell("$send enter")
+        shell("$send clock -e hhmm 0941")
+        shell("$send battery -e level 100 -e plugged false")
+        shell("$send notifications -e visible false")
+    }
+
+    private fun showcase(theme: String) {
+        Graph.prefs.theme = theme
+        shell("wm size 1080x2400")
+        shell("wm density 420")
+        Thread.sleep(1500)
+        demoStatusBar(true)
+        ActivityScenario.launch(SearchActivity::class.java).use { scenario ->
+            settle()
+            val queries = listOf("home" to "", "results" to "as", "calculator" to "= split 84 + 15% by 3")
+            for ((name, query) in queries) {
+                onView(withId(R.id.search_input)).perform(replaceText("a"), replaceText(query))
+                scenario.onActivity { it.window.insetsController?.hide(WindowInsets.Type.ime()) }
+                settle()
+                shoot("showcase-$name-$theme")
+            }
+        }
+        demoStatusBar(false)
+    }
+
+    @Test
+    fun showcaseDark() = showcase("dark")
+
+    @Test
+    fun showcaseLight() = showcase("light")
 
     private fun waitFor(message: String, condition: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 15_000
