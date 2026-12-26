@@ -113,7 +113,7 @@ strictmode_report > strictmode-raw.txt
 {
   echo "exit status: $status"
   echo "--- focus retries"
-  grep -h "TacitFlake" logcat.txt | sed -E 's/^.*TacitFlake: //' | head -5
+  grep -h "TacitFlake" logcat.txt | sed -E 's/^.*TacitFlake: //' | head -8
   echo "--- gradle errors"
   grep -m2 -A12 "What went wrong" device-tests.log | cut -c1-200 | head -30
   grep -h "TACIT_FILESCAN" logcat.txt | sed -E 's/^.*TACIT_FILESCAN: //' | head -c 1800
