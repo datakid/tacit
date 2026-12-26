@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 adb logcat -c
 adb logcat -b events -c
+adb shell settings put global hide_error_dialogs 1
 status=0
 : > device-tests.log
 : > tests-ran.txt
