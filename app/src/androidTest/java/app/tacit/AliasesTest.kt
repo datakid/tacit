@@ -1,5 +1,6 @@
 package app.tacit
 
+import org.junit.Rule
 import android.app.Activity
 import android.app.Instrumentation
 import android.widget.ListView
@@ -34,6 +35,9 @@ import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class AliasesTest {
+
+    @get:Rule
+    val focusRetry = FocusRetry()
 
     private val touched = ArrayList<String>()
     private lateinit var sample: File

@@ -1,5 +1,6 @@
 package app.tacit
 
+import org.junit.Rule
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Context
@@ -71,6 +72,9 @@ import java.time.LocalDate
 
 @RunWith(AndroidJUnit4::class)
 class QuicklinksV2Test {
+
+    @get:Rule
+    val focusRetry = FocusRetry()
 
     private val context: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var baseline: Set<String>
