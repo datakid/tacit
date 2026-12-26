@@ -122,7 +122,7 @@ class ShortcutMakerTest {
     }
 
     private fun chooseType(label: Int) {
-        onData(hasToString(context.getString(label))).perform(click())
+        onData(hasToString(context.getString(label))).inRoot(isDialog()).perform(click())
     }
 
     private fun iconChipText() = context.getString(R.string.ql_icon_value, context.getString(R.string.ql_icon_glyph))
@@ -132,7 +132,7 @@ class ShortcutMakerTest {
     }
 
     private fun firstListItem() {
-        onData(anything()).inAdapterView(isAssignableFrom(ListView::class.java)).atPosition(0).perform(click())
+        onData(anything()).inAdapterView(isAssignableFrom(ListView::class.java)).inRoot(isDialog()).atPosition(0).perform(click())
     }
 
     private fun stubEditor() {
@@ -203,8 +203,8 @@ class ShortcutMakerTest {
         ActivityScenario.launch(QuicklinksActivity::class.java).use {
             openChooser()
             chooseType(R.string.ql_type_activity)
-            onView(withText(R.string.ql_choose_screen)).perform(click())
-            onData(anything()).inAdapterView(isAssignableFrom(ListView::class.java)).atPosition(0).check(matches(withText(settings.label)))
+            onView(withText(R.string.ql_choose_screen)).inRoot(isDialog()).perform(click())
+            onData(anything()).inAdapterView(isAssignableFrom(ListView::class.java)).inRoot(isDialog()).atPosition(0).check(matches(withText(settings.label)))
             firstListItem()
             Idle.await()
             firstListItem()
