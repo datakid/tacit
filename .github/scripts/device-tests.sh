@@ -9,7 +9,7 @@ status=0
 : > events-focus.txt
 rm -f timeout-diagnostics.txt
 for cls in ${1//,/ }; do
-  ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class="$cls" --stacktrace >> device-tests.log 2>&1 &
+  ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class="$cls" --stacktrace > class.log 2>&1 &
   gpid=$!
   waited=0
   while kill -0 "$gpid" 2>/dev/null && [ "$waited" -lt 300 ]; do
@@ -36,9 +36,17 @@ for cls in ${1//,/ }; do
     } > timeout-diagnostics.txt 2>&1
     kill "$gpid" 2>/dev/null
     wait "$gpid" 2>/dev/null
-  else
-    wait "$gpid" || status=1
+  elif ! wait "$gpid"; then
+    if grep -qE "status code 429|Could not resolve" class.log; then
+      echo "RETRIED $cls after a dependency download failure" >> tests-ran.txt
+      cat class.log >> device-tests.log
+      sleep 60
+      timeout 300 ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class="$cls" --stacktrace > class.log 2>&1 || status=1
+    else
+      status=1
+    fi
   fi
+  cat class.log >> device-tests.log
   find app/build/outputs/androidTest-results -name 'TEST-*.xml' 2>/dev/null | while read -r f; do
     grep -oE '<testsuite [^>]*>' "$f" | head -1 | sed -E 's/.*name="app\.tacit\.([^"]*)".*tests="([0-9]+)".*failures="([0-9]+)".*errors="([0-9]+)".*skipped="([0-9]+)".*time="([^"]*)".*/\1 tests=\2 failures=\3 errors=\4 skipped=\5 time=\6s/'
     grep -oE '<testcase [^>]*>' "$f" | sed -E 's/<testcase name="([^"]*)".*time="([0-9.]+)".*/\1 \2/' | awk '$2 >= 5 {print "  slow: " $0}'
@@ -90,6 +98,8 @@ strictmode_report > strictmode-raw.txt
 } > strictmode.txt
 {
   echo "exit status: $status"
+  echo "--- focus retries"
+  grep -h "TacitFlake" logcat.txt | sed -E 's/^.*TacitFlake: //' | head -5
   echo "--- gradle errors"
   grep -m2 -A12 "What went wrong" device-tests.log | cut -c1-200 | head -30
   grep -h "TACIT_FILESCAN" logcat.txt | sed -E 's/^.*TACIT_FILESCAN: //' | head -c 1800
