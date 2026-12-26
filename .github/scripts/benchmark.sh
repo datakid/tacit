@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+mkdir -p "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+cat > "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/central-mirror.gradle" <<'GRADLE'
+beforeSettings { settings ->
+    def mirror = "https://maven-central.storage-download.googleapis.com/maven2/"
+    settings.pluginManagement.repositories {
+        google()
+        maven { url = mirror }
+    }
+    settings.dependencyResolutionManagement.repositories {
+        google()
+        maven { url = mirror }
+    }
+}
+GRADLE
 status=0
 rm -rf benchmark-out benchmark-pulled
 mkdir -p benchmark-out

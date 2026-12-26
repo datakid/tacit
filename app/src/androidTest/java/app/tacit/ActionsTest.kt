@@ -64,6 +64,9 @@ import java.time.ZoneOffset
 class ActionsTest {
 
     @get:Rule
+    val focusRetry = FocusRetry()
+
+    @get:Rule
     val contacts: GrantPermissionRule = GrantPermissionRule.grant(Manifest.permission.READ_CONTACTS)
 
     private val context: Context get() = InstrumentationRegistry.getInstrumentation().targetContext

@@ -1,5 +1,6 @@
 package app.tacit
 
+import org.junit.Rule
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Context
@@ -71,6 +72,9 @@ import java.time.LocalDate
 
 @RunWith(AndroidJUnit4::class)
 class QuicklinksV2Test {
+
+    @get:Rule
+    val focusRetry = FocusRetry()
 
     private val context: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var baseline: Set<String>
@@ -248,8 +252,8 @@ class QuicklinksV2Test {
             assertEquals("qlv2 before", shortcutLabel(link.id))
             val intent = Intent(context, QuicklinksActivity::class.java).putExtra(QuicklinksActivity.EXTRA_EDIT, link.id)
             ActivityScenario.launch<QuicklinksActivity>(intent).use {
-                onView(withHint(R.string.ql_name)).perform(replaceText("qlv2 after"))
-                onView(withText(R.string.save)).perform(click())
+                onView(withHint(R.string.ql_name)).inRoot(isDialog()).perform(replaceText("qlv2 after"))
+                onView(withText(R.string.save)).inRoot(isDialog()).perform(click())
                 waitFor { shortcutLabel(link.id) == "qlv2 after" }
             }
             assertEquals("qlv2 after", Graph.quicklinks.get(link.id)!!.name)

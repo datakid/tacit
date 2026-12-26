@@ -1,5 +1,6 @@
 package app.tacit
 
+import org.junit.Rule
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
@@ -41,6 +42,9 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class QuicklinksTest {
+
+    @get:Rule
+    val focusRetry = FocusRetry()
 
     private val link = Quicklink("qltest01", "mapsx", QuicklinkType.URL, "https://example.com/search?q={query}", "")
 

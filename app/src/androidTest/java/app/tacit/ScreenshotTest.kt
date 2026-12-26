@@ -1,5 +1,6 @@
 package app.tacit
 
+import org.junit.Rule
 import android.app.Activity
 import android.app.LocaleManager
 import android.graphics.Color
@@ -44,6 +45,9 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ScreenshotTest {
+
+    @get:Rule
+    val focusRetry = FocusRetry()
 
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext

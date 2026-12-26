@@ -1,5 +1,6 @@
 package app.tacit
 
+import org.junit.Rule
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
@@ -38,6 +39,9 @@ import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(AndroidJUnit4::class)
 class SearchScreenTest {
+
+    @get:Rule
+    val focusRetry = FocusRetry()
 
     private lateinit var scenario: ActivityScenario<SearchActivity>
 

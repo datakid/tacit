@@ -1,5 +1,6 @@
 package app.tacit
 
+import org.junit.Rule
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
@@ -42,6 +43,9 @@ import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class BackupCompatTest {
+
+    @get:Rule
+    val focusRetry = FocusRetry()
 
     private lateinit var prefsSnapshot: Map<String, Any?>
     private lateinit var aliasSnapshot: Map<String, List<String>>
